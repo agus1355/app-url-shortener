@@ -1,0 +1,30 @@
+import React, { useState } from 'react';
+import './UrlResult.css';
+
+interface Props {
+  shortUrl: string;
+}
+
+export const UrlResult: React.FC<Props> = ({ shortUrl }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(shortUrl);
+    setCopied(true);
+  };
+
+  return (
+    <div className="result-box mt-6 text-center space-y-2">
+      <p>
+        <strong>Shortened:</strong>{' '}
+        <a href={shortUrl} className="text-blue-600 underline break-all" target="_blank" rel="noopener noreferrer">
+          {shortUrl}
+        </a>
+      </p>
+      <button onClick={handleCopy} className="text-sm text-blue-500 hover:underline">
+        Copy
+      </button>
+      {copied && <p style={{ color: 'green', marginTop: '8px' }}>Copied!</p>}
+    </div>
+  );
+};
