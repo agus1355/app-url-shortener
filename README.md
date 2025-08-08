@@ -5,7 +5,7 @@ This is the frontend of the URL shortener application, built with React, TypeScr
 ## 🚀 How to Run
 
 1. Make sure you have Docker and Docker Compose installed.
-2. From this directory (`frontend`), run:
+2. At root directory, run:
 
 ```bash
 docker-compose up --build
